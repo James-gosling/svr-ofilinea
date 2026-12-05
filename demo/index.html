@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Recepcionista digital Ofilinea 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..700&family=Inter:wght@400;600&family=Rajdhani:wght@600;700&display=swap">
+<style>
+:root{--bg:#06152A;--card:#0B2240;--line:#183659;--tint:#10345A;--fg:#F2F5F9;--mut:#B4C3D4;--cy:#22D3EE;--cu:#E3A574;--ink:#0A1A2F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',Arial,sans-serif;line-height:1.45}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 56px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.eyebrow{font-family:'Rajdhani',Arial,sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cy);font-size:15px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin-top:4px}
+.sub{color:var(--mut);margin:8px 0 0;max-width:640px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;color:var(--mut);border:0;padding:10px 18px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--cy);color:var(--bg)}
+.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600}
+.tagx{display:inline-block;margin-top:10px;font-size:13px;color:var(--cu);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.grid{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.phone{background:#EFEAE2;color:var(--ink);border-radius:28px;border:6px solid #0B2240;box-shadow:0 0 0 1px var(--line),0 24px 64px rgba(34,211,238,.12);overflow:hidden;display:flex;flex-direction:column;height:640px}
+.ph-h{background:#0E7490;color:#F2F5F9;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--cy);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700}
+.ph-h b{display:block;font-size:16px}.ph-h span{font-size:13px;opacity:.9}
+.chat{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:9px 12px 6px;border-radius:12px;font-size:15px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.m small{display:block;text-align:right;font-size:11px;color:#5B6B7C;margin-top:2px}
+.m.c{align-self:flex-end;background:#D6F5E3;border-top-right-radius:2px}
+.m.b{align-self:flex-start;background:#FFFFFF;border-top-left-radius:2px}
+.sys{align-self:center;background:#DDE6EC;color:#3A4A5B;font-size:12.5px;border-radius:8px;padding:4px 12px;text-align:center}
+.warnbox{align-self:stretch;background:#FFF1E6;border:1px solid #E3A574;color:#7A3F12;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:8px 14px;font-size:14px;color:#5B6B7C}
+.dock{background:#F7F3EC;border-top:1px solid #D9D2C5;padding:10px;display:flex;flex-direction:column;gap:8px}
+.dock p{margin:0;font-size:12.5px;color:#5B6B7C}
+.send{background:#0E7490;color:#F2F5F9;border:0;border-radius:14px;padding:11px 14px;text-align:left;font-size:14.5px;font-weight:600}
+.send:disabled,.next:disabled{opacity:.45;cursor:not-allowed}
+.next{background:var(--ink);color:var(--cy);border:0;border-radius:14px;padding:11px 14px;font-weight:700}
+.crm{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.crm h2{font-size:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--tint);border-radius:14px;padding:12px 14px}
+.kpi span{display:block;font-size:12.5px;color:var(--mut)}
+.kpi b{font-family:'Space Grotesk';font-size:26px;color:var(--cy)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.board{grid-template-columns:repeat(2,1fr)}}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:150px}
+.col h3{font-family:'Rajdhani';font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.lead{background:var(--tint);border-radius:10px;padding:10px 12px;font-size:14px;animation:pop .35s ease-out}
+.lead b{display:block}.lead span{color:var(--mut);font-size:13px;display:block}
+.lead em{font-style:normal;font-family:'Space Grotesk';color:var(--cy);font-weight:700;display:block;margin-top:4px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.empty{color:var(--mut);font-size:13px;padding:6px 2px}
+.alert{margin-top:14px;background:#10345A;border:1px solid var(--cy);color:var(--fg);border-radius:12px;padding:12px 14px;font-weight:600}
+.feed{margin-top:16px}.feed h3{font-size:16px;color:var(--mut);font-family:'Rajdhani';letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.feed ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:170px;overflow:auto}
+.feed li{font-size:14px;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:6px}
+.feed li b{color:var(--fg);font-weight:600}
+.end{margin-top:18px;border-top:3px solid var(--cy);padding-top:14px}
+.end h3{font-size:22px}.end p{margin:6px 0 0;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div>
+<p class="eyebrow">SVR Intelligence × Ofilinea 1</p>
+<h1>Así se ve la recepcionista digital, de verdad.</h1>
+<p class="sub">Tú eres el cliente. Toca los mensajes azules y mira cómo responde el robot y cómo se llena el tablero, sin que nadie del equipo escriba nada.</p>
+<span class="tagx">Datos de ejemplo: productos, precios y nombres son ilustrativos</span>
+</div>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Modo de la demo">
+<button id="mRobot" aria-pressed="true">Con recepcionista digital</button>
+<button id="mManual" aria-pressed="false">Como hoy (a mano)</button>
+</div>
+<button class="ghost" id="reset">Reiniciar</button>
+</div>
+</div>
+
+<div class="grid">
+<section aria-label="Chat de WhatsApp simulado">
+<div class="phone">
+<div class="ph-h"><div class="av">O1</div><div><b>Ofilinea 1</b><span id="status">en línea</span></div></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="dock" id="dock"></div>
+</div>
+</section>
+
+<section class="crm" aria-label="Dashboard CRM">
+<h2>Dashboard CRM</h2>
+<div class="kpis">
+<div class="kpi"><span>Leads registrados</span><b id="kLeads">0</b></div>
+<div class="kpi"><span>1.ª respuesta</span><b id="kResp">—</b></div>
+<div class="kpi"><span>Valor en tablero</span><b id="kVal">$0</b></div>
+<div class="kpi"><span>Mensajes escritos a mano</span><b id="kMan">0</b></div>
+</div>
+<div class="board" id="board"></div>
+<div id="alertBox"></div>
+<div class="feed"><h3>Actividad</h3><ul id="feed"><li>Sin actividad todavía.</li></ul></div>
+<div id="endBox"></div>
+</section>
+</div>
+</div>
+
+<script>
+(function(){
+// Datos de ejemplo (editables)
+var NEG="Ofilinea 1", CIUDAD="León", QTY=3, PRECIO=3200, ENVIO=850;
+var TOTAL=QTY*PRECIO+ENVIO;
+function $(n){return '$'+n.toLocaleString('es-MX')}
+var mode='robot', step=0, busy=false, lead=null, manualMsgs=0, firstResp=null;
+var chat=document.getElementById('chat'), dock=document.getElementById('dock');
+var STAGES=['Nuevo','Cotizado','Seguimiento','Listo para cerrar'];
+
+var STEPS=[
+ {t:'11:07 pm',c:'Hola, ¿tienen escritorios ejecutivos? Necesito '+QTY+' para mi oficina en '+CIUDAD+'.',
+  b:['¡Hola! Soy la recepcionista digital de '+NEG+'. Fabricamos muebles para oficina y entregamos a toda la República.',
+     'Algunos escritorios (precios de ejemplo):\n• Ejecutivo: '+$(PRECIO)+'\n• Operativo: $2,100\n• Compacto home office: $1,650\n¿Cuál te interesa y cuántos necesitas?'],
+  log:'Nuevo lead desde WhatsApp. El robot respondió en 3 s.',
+  act:function(){lead={n:'Cliente nuevo · '+CIUDAD,d:'Busca escritorios ejecutivos',v:0,s:0};}},
+ {t:'11:09 pm',c:'Me interesa el ejecutivo, son '+QTY+'. ¿Cuánto sale con envío a '+CIUDAD+'?',
+  b:['Con gusto. Tu cotización:\n'+QTY+' × Escritorio ejecutivo ('+$(PRECIO)+') = '+$(QTY*PRECIO)+'\nEnvío a '+CIUDAD+': '+$(ENVIO)+'\nTotal: '+$(TOTAL)],
+  log:'Cotización enviada por '+$(TOTAL)+'.',
+  act:function(){lead.d=QTY+' escritorios ejecutivos';lead.v=TOTAL;lead.s=1;}},
+ {t:'11:12 pm',c:'Déjame pensarlo, te aviso.',
+  b:['Claro, sin presión. Dejo tu cotización guardada. Mañana domingo a las 10:00 am te escribo para ver si te quedó alguna duda.'],
+  log:'Seguimiento programado: domingo 10:00 am.',
+  act:function(){lead.s=2;}},
+ {t:'10:00 am',adv:'Domingo · 10:00 am',a:'El robot escribe solo, sin que nadie se lo pida:',
+  b:['Buen día. ¿Pudiste revisar la cotización de '+QTY+' escritorios ejecutivos ('+$(TOTAL)+')? Si quieres, aparto tu pedido hoy mismo.'],
+  log:'Seguimiento enviado automáticamente.'},
+ {t:'10:04 am',c:'Sí, quiero pedirlos.',
+  b:['Excelente. Para registrar tu pedido, ¿a nombre de quién y a qué dirección en '+CIUDAD+' lo enviamos?'],
+  log:'El cliente confirmó interés.'},
+ {t:'10:06 am',c:'Carlos M. · Blvd. Ejemplo 120, '+CIUDAD,
+  b:['Listo, Carlos. Registré tu pedido por '+$(TOTAL)+'. Un asesor de '+NEG+' te contactará el lunes a las 9:00 am para confirmar pago y fecha de entrega.'],
+  log:'Pedido registrado. Aviso enviado al equipo.',
+  act:function(){lead.n='Carlos M. · '+CIUDAD;lead.s=3;},alert:true}
+];
+
+function add(cls,txt,time){
+ var d=document.createElement('div');d.className=cls;
+ if(time){d.className='m '+cls;d.textContent=txt;var s=document.createElement('small');s.textContent=time;d.appendChild(s);}
+ else d.textContent=txt;
+ chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
+}
+function logIt(txt,time){
+ var f=document.getElementById('feed');
+ if(f.firstChild&&f.firstChild.dataset&&f.firstChild.dataset.empty){f.innerHTML='';}
+ var li=document.createElement('li');var b=document.createElement('b');b.textContent=time+' · ';
+ li.appendChild(b);li.appendChild(document.createTextNode(txt));f.insertBefore(li,f.firstChild);
+}
+function renderCrm(){
+ var b=document.getElementById('board');b.innerHTML='';
+ STAGES.forEach(function(name,i){
+  var c=document.createElement('div');c.className='col';
+  var h=document.createElement('h3');h.textContent=name;c.appendChild(h);
+  if(lead&&lead.s===i){
+   var l=document.createElement('div');l.className='lead';
+   var n=document.createElement('b');n.textContent=lead.n;
+   var d=document.createElement('span');d.textContent=lead.d;
+   l.appendChild(n);l.appendChild(d);
+   if(lead.v){var v=document.createElement('em');v.textContent=$(lead.v);l.appendChild(v);}
+   c.appendChild(l);
+  } else {var e=document.createElement('p');e.className='empty';e.textContent='—';c.appendChild(e);}
+  b.appendChild(c);
+ });
+ document.getElementById('kLeads').textContent=lead?1:0;
+ document.getElementById('kResp').textContent=firstResp||'—';
+ document.getElementById('kVal').textContent=$(lead?lead.v:0);
+ document.getElementById('kMan').textContent=manualMsgs;
+}
+function setDock(html){dock.innerHTML='';html.forEach(function(x){dock.appendChild(x);});}
+function btn(cls,txt,fn,dis){var b=document.createElement('button');b.className=cls;b.textContent=txt;b.onclick=fn;b.disabled=!!dis;return b;}
+function hint(t){var p=document.createElement('p');p.textContent=t;return p;}
+
+function renderDock(){
+ if(mode==='manual'){
+  if(step===0){setDock([hint('Toca para enviar como cliente:'),btn('send',STEPS[0].c,sendCustomer,busy)]);}
+  else if(step===1){setDock([hint('Nadie ha contestado todavía.'),btn('next','Pasar al lunes 9:30 am',manualMonday,false)]);}
+  else{setDock([hint('Fin del escenario sin robot.')]);}
+  return;
+ }
+ if(step>=STEPS.length){setDock([hint('Fin de la demo. Prueba el modo “Como hoy” para comparar.')]);return;}
+ var s=STEPS[step];
+ if(s.adv){setDock([hint('Pasa el tiempo…'),btn('next','Pasar a '+s.adv.toLowerCase(),advance,busy)]);}
+ else{setDock([hint('Toca para enviar como cliente:'),btn('send',s.c,sendCustomer,busy)]);}
+}
+function typing(){var d=add('typing','escribiendo…');return d;}
+function botSay(list,time,done){
+ var i=0;busy=true;renderDock();
+ (function next(){
+  if(i>=list.length){busy=false;done&&done();return;}
+  var t=typing();
+  setTimeout(function(){t.remove();add('b',list[i],time);i++;setTimeout(next,450);},1100);
+ })();
+}
+function sendCustomer(){
+ if(busy)return;
+ if(mode==='manual'){
+  add('c',STEPS[0].c,'11:07 pm');logIt('Mensaje recibido. Nadie lo ha visto.','11:07 pm');
+  step=1;renderCrm();renderDock();
+  setTimeout(function(){add('sys','Es sábado por la noche. El equipo está descansando.');},500);
+  return;
+ }
+ var s=STEPS[step];
+ add('c',s.c,s.t);
+ busy=true;renderDock();
+ setTimeout(function(){
+  if(s.act)s.act();
+  if(!firstResp)firstResp='3 s';
+  renderCrm();
+  botSay(s.b,s.t,function(){
+   logIt(s.log,s.t);
+   if(s.alert){document.getElementById('alertBox').innerHTML='';var a=document.createElement('div');a.className='alert';a.textContent='Aviso al equipo: lead listo para cerrar por '+$(TOTAL)+'. Solo falta que una persona confirme pago y entrega.';document.getElementById('alertBox').appendChild(a);}
+   step++;renderCrm();
+   if(step>=STEPS.length)showEnd();
+   renderDock();
+  });
+ },600);
+}
+function advance(){
+ if(busy)return;var s=STEPS[step];
+ add('sys',s.adv);add('sys',s.a);
+ botSay(s.b,s.t,function(){logIt(s.log,s.t);step++;renderCrm();renderDock();});
+}
+function manualMonday(){
+ add('sys','Lunes · 9:30 am');
+ add('warnbox','El cliente esperó 10 h 23 min sin respuesta. Mientras tanto pudo escribirle a otra fábrica.');
+ logIt('Primer mensaje contestado a mano.','9:30 am');
+ document.getElementById('kResp').textContent='10 h 23 min';
+ step=2;renderDock();
+ var e=document.getElementById('endBox');e.innerHTML='';
+ var w=document.createElement('div');w.className='end';
+ var h=document.createElement('h3');h.textContent='Sin registro, sin seguimiento.';
+ var p=document.createElement('p');p.textContent='Este lead no existe en ningún tablero. Si la persona que atiende no lo ve, se pierde.';
+ w.appendChild(h);w.appendChild(p);e.appendChild(w);
+}
+function showEnd(){
+ var e=document.getElementById('endBox');e.innerHTML='';
+ var w=document.createElement('div');w.className='end';
+ var h=document.createElement('h3');h.textContent='Un sábado a las 11 pm, sin que nadie del equipo escribiera.';
+ var p=document.createElement('p');p.textContent='Respondió, cotizó, dio seguimiento al día siguiente y dejó el pedido listo para que una persona lo cierre.';
+ w.appendChild(h);w.appendChild(p);e.appendChild(w);
+}
+function reset(){
+ step=0;busy=false;lead=null;manualMsgs=0;firstResp=null;
+ chat.innerHTML='';document.getElementById('alertBox').innerHTML='';document.getElementById('endBox').innerHTML='';
+ var f=document.getElementById('feed');f.innerHTML='';var li=document.createElement('li');li.textContent='Sin actividad todavía.';li.dataset.empty='1';f.appendChild(li);
+ add('sys','Sábado · 11:07 pm');
+ renderCrm();renderDock();
+}
+function setMode(m){
+ mode=m;
+ document.getElementById('mRobot').setAttribute('aria-pressed',m==='robot');
+ document.getElementById('mManual').setAttribute('aria-pressed',m==='manual');
+ reset();
+}
+document.getElementById('mRobot').onclick=function(){setMode('robot')};
+document.getElementById('mManual').onclick=function(){setMode('manual')};
+document.getElementById('reset').onclick=reset;
+reset();
+})();
+</script>
+</body>
+</html>
